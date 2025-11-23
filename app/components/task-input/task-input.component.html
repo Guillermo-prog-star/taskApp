@@ -1,0 +1,114 @@
+<div class="task-input-container">
+
+  <div class="input-card">
+
+    <!-- Header -->
+    <div class="card-header">
+      <h2 class="card-title">
+        <span class="icon">➕</span>
+        Crear Nueva Tarea
+      </h2>
+    </div>
+
+    <!-- Body -->
+    <div class="card-body">
+
+      <!-- Input de título -->
+      <div class="form-group">
+        <label for="taskTitle" class="form-label">
+          Título de la tarea *
+        </label>
+
+        <input
+          type="text"
+          id="taskTitle"
+          name="taskTitle"
+          class="form-input"
+          [(ngModel)]="newTaskText"
+          (keyup.enter)="onCreateTask()"
+          placeholder="Ej: Estudiar Angular"
+          maxlength="50"
+          [class.error]="isTitleTooLong">
+
+        <!-- Contador de caracteres -->
+        <div class="character-counter">
+          <span [class.error]="isTitleTooLong">
+            {{ titleLength }}/50 caracteres
+          </span>
+        </div>
+
+        <!-- Mensaje de error - NUEVA SINTAXIS @if -->
+        @if (isTitleTooLong) {
+          <div class="error-message">
+            ⚠️ El título es demasiado largo
+          </div>
+        }
+      </div>
+
+      <!-- Textarea de descripción -->
+      <div class="form-group">
+        <label for="taskDescription" class="form-label">
+          Descripción (opcional)
+        </label>
+
+        <textarea
+          id="taskDescription"
+          name="taskDescription"
+          class="form-textarea"
+          [(ngModel)]="newTaskDescription"
+          placeholder="Detalles adicionales sobre la tarea..."
+          rows="3"
+          maxlength="200"></textarea>
+
+        <div class="character-counter">
+          {{ newTaskDescription.length }}/200 caracteres
+        </div>
+      </div>
+
+      <!-- Botón crear tarea -->
+      <button
+        type="button"
+        class="btn-create"
+        (click)="onCreateTask()"
+        [disabled]="isCreateButtonDisabled()"
+        [class.disabled]="isCreateButtonDisabled()">
+
+        <span class="btn-icon">✨</span>
+        <span class="btn-text">Crear Tarea</span>
+      </button>
+
+      <!-- Hint -->
+      <div class="hint-text">
+        💡 Tip: Presiona <kbd>Enter</kbd> para crear rápidamente
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Preview - NUEVA SINTAXIS @if -->
+  @if (newTaskText.trim() !== '') {
+    <div class="task-preview">
+      <h3 class="preview-title">
+        <span class="icon">👁️</span>
+        Vista Previa
+      </h3>
+
+      <div class="preview-card">
+        <div class="preview-task-title">
+          {{ newTaskText }}
+        </div>
+
+        @if (newTaskDescription.trim() !== '') {
+          <div class="preview-task-description">
+            {{ newTaskDescription }}
+          </div>
+        }
+
+        <div class="preview-task-meta">
+          🕐 Ahora
+        </div>
+      </div>
+    </div>
+  }
+
+</div>

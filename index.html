@@ -1,0 +1,283 @@
+<!doctype html>
+<!--
+═══════════════════════════════════════════════════════════════
+📄 INDEX.HTML - PUNTO DE ENTRADA DE LA APLICACIÓN
+═══════════════════════════════════════════════════════════════
+
+Este es el archivo HTML principal de la aplicación Angular.
+Es el único archivo HTML real que se carga en el navegador.
+
+IMPORTANTE: Angular es una SPA (Single Page Application), lo que
+significa que solo hay UN archivo HTML. Todo el contenido dinámico
+se inyecta mediante JavaScript.
+
+FLUJO:
+1. El navegador carga index.html
+2. Angular se inicializa (main.ts)
+3. Angular carga AppModule
+4. Angular busca el tag <app-root>
+5. Angular reemplaza <app-root> con AppComponent
+6. La aplicación se muestra
+-->
+
+<html lang="es">
+<head>
+  <!--
+  ═══════════════════════════════════════════════════════════
+  📱 META TAGS BÁSICOS
+  ═══════════════════════════════════════════════════════════
+  -->
+
+  <!-- Charset UTF-8 para caracteres especiales (ñ, á, é, etc.) -->
+  <meta charset="utf-8">
+
+  <!-- Título que aparece en la pestaña del navegador -->
+  <title>TaskApp - Gestiona tus tareas</title>
+
+  <!--
+    Base href: Ruta base de la aplicación
+    IMPORTANTE: No modificar a menos que despliegues en subcarpeta
+  -->
+  <base href="/">
+
+  <!--
+  ═══════════════════════════════════════════════════════════
+  📱 RESPONSIVE Y VIEWPORT
+  ═══════════════════════════════════════════════════════════
+  -->
+
+  <!--
+    Viewport: Controla cómo se renderiza en dispositivos móviles
+
+    width=device-width: Ancho = ancho del dispositivo
+    initial-scale=1: Escala inicial 1:1 (sin zoom)
+    maximum-scale=1: Evita zoom (opcional)
+    user-scalable=no: Desactiva zoom con pellizco (opcional)
+  -->
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes">
+
+  <!--
+  ═══════════════════════════════════════════════════════════
+  🎨 TEMA Y COLORES
+  ═══════════════════════════════════════════════════════════
+  -->
+
+  <!-- Color de la barra de navegación en móviles Android -->
+  <meta name="theme-color" content="#6366f1">
+
+  <!-- Color de la barra de estado en iOS Safari -->
+  <meta name="apple-mobile-web-app-status-bar-style" content="#6366f1">
+
+  <!-- Nombre de la app cuando se agrega a home screen -->
+  <meta name="apple-mobile-web-app-title" content="TaskApp">
+
+  <!--
+  ═══════════════════════════════════════════════════════════
+  📝 SEO Y DESCRIPCIÓN
+  ═══════════════════════════════════════════════════════════
+  -->
+
+  <!-- Descripción de la aplicación (aparece en buscadores) -->
+  <meta
+    name="description"
+    content="TaskApp - Aplicación para gestionar tus tareas diarias de forma sencilla y eficiente.">
+
+  <!-- Palabras clave para SEO -->
+  <meta
+    name="keywords"
+    content="tareas, gestión, productividad, angular, todo list, task manager">
+
+  <!-- Autor de la aplicación -->
+  <meta name="author" content="William López Blanco - SENA ADSO">
+
+  <!--
+  ═══════════════════════════════════════════════════════════
+  🔗 FAVICON
+  ═══════════════════════════════════════════════════════════
+  -->
+
+  <!--
+    Favicon: Ícono que aparece en la pestaña del navegador
+    Angular genera automáticamente favicon.ico
+  -->
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+
+  <!-- Favicon para diferentes resoluciones -->
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+
+  <!--
+  ═══════════════════════════════════════════════════════════
+  🎨 FUENTES DE GOOGLE FONTS
+  ═══════════════════════════════════════════════════════════
+  -->
+
+  <!--
+    Preconnect: Establece conexión anticipada con Google Fonts
+    Mejora el rendimiento de carga de fuentes
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!--
+    Fuente Inter - Fuente moderna y legible
+    Pesos: 300 (light), 400 (regular), 500 (medium), 600 (semibold), 700 (bold)
+  -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!--
+  ═══════════════════════════════════════════════════════════
+  💉 ESTILOS INLINE PARA LOADING
+  ═══════════════════════════════════════════════════════════
+  -->
+
+  <!--
+    Estilos de carga antes de que Angular se inicialice
+    Esto previene FOUC (Flash of Unstyled Content)
+  -->
+  <style>
+    /* Reset básico */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* Estilos del body durante la carga */
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Contenedor del loader */
+    .app-loading {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      color: white;
+      text-align: center;
+    }
+
+    /* Spinner de carga */
+    .spinner {
+      width: 60px;
+      height: 60px;
+      border: 5px solid rgba(255, 255, 255, 0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-bottom: 20px;
+    }
+
+    /* Animación del spinner */
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Texto de carga */
+    .loading-text {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    /* Subtexto */
+    .loading-subtext {
+      font-size: 1rem;
+      opacity: 0.9;
+    }
+
+    /* Cuando Angular carga, oculta el loader */
+    app-root:not(:empty) + .app-loading {
+      display: none;
+    }
+  </style>
+
+</head>
+
+<body>
+  <!--
+  ═══════════════════════════════════════════════════════════
+  🎯 TAG PRINCIPAL DE ANGULAR
+  ═══════════════════════════════════════════════════════════
+
+  <app-root></app-root>
+
+  Este es el tag CRÍTICO donde Angular monta la aplicación.
+
+  IMPORTANTE:
+  - El nombre "app-root" viene del selector en app.component.ts
+  - Angular reemplaza este tag con el componente AppComponent
+  - Si cambias el selector en app.component.ts, debes cambiar aquí
+
+  FLUJO:
+  1. Navegador carga index.html
+  2. Ve <app-root></app-root> vacío
+  3. Carga main.ts (TypeScript compilado a JavaScript)
+  4. main.ts inicializa Angular
+  5. Angular carga AppModule
+  6. AppModule tiene bootstrap: [AppComponent]
+  7. Angular busca el selector de AppComponent: 'app-root'
+  8. Angular encuentra <app-root> en este HTML
+  9. Angular reemplaza <app-root> con el template de AppComponent
+  10. La aplicación aparece en pantalla
+  -->
+  <app-root></app-root>
+
+  <!--
+  ═══════════════════════════════════════════════════════════
+  ⏳ PANTALLA DE CARGA
+  ═══════════════════════════════════════════════════════════
+
+  Esta pantalla se muestra MIENTRAS Angular se está inicializando.
+
+  Una vez que Angular carga y monta app-root, este div desaparece
+  automáticamente (gracias al CSS arriba).
+  -->
+  <div class="app-loading">
+    <!-- Spinner animado -->
+    <div class="spinner"></div>
+
+    <!-- Icono y texto -->
+    <div class="loading-text">
+      📋 TaskApp
+    </div>
+
+    <div class="loading-subtext">
+      Cargando aplicación...
+    </div>
+  </div>
+
+  <!--
+  ═══════════════════════════════════════════════════════════
+  📜 SCRIPTS DE ANGULAR
+  ═══════════════════════════════════════════════════════════
+
+  Angular CLI inyecta automáticamente los scripts necesarios aquí
+  durante el proceso de compilación (ng serve o ng build).
+
+  Scripts típicos que se inyectan:
+  - runtime.js: Runtime de Angular
+  - polyfills.js: Polyfills para compatibilidad
+  - styles.css: Estilos compilados
+  - vendor.js: Librerías de terceros
+  - main.js: Código de tu aplicación
+
+  NO necesitas agregarlos manualmente, Angular lo hace por ti.
+  -->
+
+</body>
+</html>

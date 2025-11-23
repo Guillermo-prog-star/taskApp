@@ -1,0 +1,394 @@
+// ═══════════════════════════════════════════════════════════════
+// 🌐 IMPORTAR FUENTES DE GOOGLE FONTS
+// ═══════════════════════════════════════════════════════════════
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+
+// ═══════════════════════════════════════════════════════════════
+// 📦 VARIABLES GLOBALES
+// ═══════════════════════════════════════════════════════════════
+
+// Fuentes
+$font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+                   'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans',
+                   'Droid Sans', 'Helvetica Neue', sans-serif;
+$font-family-mono: 'Courier New', monospace;
+
+// Colores base
+$color-text: #0f172a;
+$color-background: #f8fafc;
+
+
+// ═══════════════════════════════════════════════════════════════
+// 🔄 RESET Y NORMALIZACIÓN
+// ═══════════════════════════════════════════════════════════════
+
+/**
+ * Reset básico para navegadores
+ * Elimina estilos predeterminados inconsistentes
+ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+
+// ═══════════════════════════════════════════════════════════════
+// 📄 ESTILOS BASE DEL HTML Y BODY
+// ═══════════════════════════════════════════════════════════════
+
+html {
+  /**
+   * font-size: 16px es el tamaño base
+   * Los rem se calculan en base a este valor
+   * 1rem = 16px, 2rem = 32px, 0.5rem = 8px
+   */
+  font-size: 16px;
+
+  /**
+   * Mejora la renderización de fuentes en navegadores
+   */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /**
+   * Mejora el scroll en iOS
+   */
+  -webkit-overflow-scrolling: touch;
+}
+
+body {
+  /**
+   * Fuente base de toda la aplicación
+   */
+  font-family: $font-family-base;
+
+  /**
+   * Color de texto por defecto
+   */
+  color: $color-text;
+
+  /**
+   * Color de fondo por defecto
+   */
+  background: $color-background;
+
+  /**
+   * Altura de línea cómoda para lectura
+   * 1.5 significa 1.5 veces el tamaño de la fuente
+   */
+  line-height: 1.5;
+
+  /**
+   * Elimina el margen predeterminado del body
+   */
+  margin: 0;
+
+  /**
+   * Previene el scroll horizontal
+   */
+  overflow-x: hidden;
+}
+
+
+// ═══════════════════════════════════════════════════════════════
+// 🔤 TIPOGRAFÍA
+// ═══════════════════════════════════════════════════════════════
+
+h1, h2, h3, h4, h5, h6 {
+  /**
+   * Los títulos heredan la fuente del body
+   */
+  font-family: inherit;
+
+  /**
+   * Los títulos son más pesados (bold)
+   */
+  font-weight: 600;
+
+  /**
+   * Altura de línea más compacta para títulos
+   */
+  line-height: 1.2;
+
+  /**
+   * Color ligeramente más oscuro para títulos
+   */
+  color: $color-text;
+}
+
+p {
+  /**
+   * Margen inferior para párrafos
+   */
+  margin-bottom: 1rem;
+}
+
+a {
+  /**
+   * Color de los enlaces
+   */
+  color: #6366f1;
+
+  /**
+   * Elimina el subrayado por defecto
+   */
+  text-decoration: none;
+
+  /**
+   * Transición suave al hacer hover
+   */
+  transition: color 0.3s ease;
+
+  &:hover {
+    color: #4f46e5;
+    text-decoration: underline;
+  }
+}
+
+
+// ═══════════════════════════════════════════════════════════════
+// 🎯 CLASES DE UTILIDAD
+// ═══════════════════════════════════════════════════════════════
+
+/**
+ * Ocultar elementos pero mantenerlos accesibles
+ * para lectores de pantalla
+ */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/**
+ * Centrar texto
+ */
+.text-center {
+  text-align: center;
+}
+
+/**
+ * Texto más pequeño
+ */
+.text-small {
+  font-size: 0.875rem;
+}
+
+/**
+ * Texto más grande
+ */
+.text-large {
+  font-size: 1.25rem;
+}
+
+/**
+ * Negrita
+ */
+.text-bold {
+  font-weight: 600;
+}
+
+/**
+ * Contenedor con margen automático (para centrar)
+ */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+
+// ═══════════════════════════════════════════════════════════════
+// 📱 SCROLL PERSONALIZADO
+// ═══════════════════════════════════════════════════════════════
+
+/**
+ * Estilos personalizados para la barra de scroll
+ * Solo funciona en navegadores WebKit (Chrome, Safari, Edge)
+ */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 5px;
+
+  &:hover {
+    background: #94a3b8;
+  }
+}
+
+
+// ═══════════════════════════════════════════════════════════════
+// 🎬 ANIMACIONES GLOBALES
+// ═══════════════════════════════════════════════════════════════
+
+/**
+ * Animación de fade in
+ * Útil para elementos que aparecen
+ */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/**
+ * Animación de slide up
+ * Útil para elementos que aparecen desde abajo
+ */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/**
+ * Clase para aplicar fade in
+ */
+.fade-in {
+  animation: fadeIn 0.3s ease;
+}
+
+/**
+ * Clase para aplicar slide up
+ */
+.slide-up {
+  animation: slideUp 0.5s ease;
+}
+
+
+// ═══════════════════════════════════════════════════════════════
+// 🖼️ IMÁGENES Y MEDIA
+// ═══════════════════════════════════════════════════════════════
+
+img {
+  /**
+   * Las imágenes nunca deben ser más grandes que su contenedor
+   */
+  max-width: 100%;
+
+  /**
+   * Mantiene la proporción de la imagen
+   */
+  height: auto;
+
+  /**
+   * Elimina el espacio extra debajo de las imágenes
+   */
+  display: block;
+}
+
+
+// ═══════════════════════════════════════════════════════════════
+// 🔘 ESTILOS BASE DE BOTONES
+// ═══════════════════════════════════════════════════════════════
+
+button {
+  /**
+   * Elimina estilos predeterminados del navegador
+   */
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+
+  /**
+   * Elimina el outline por defecto
+   * IMPORTANTE: Asegúrate de tener estilos de focus alternativos
+   */
+  outline: none;
+
+  /**
+   * Previene selección de texto en botones
+   */
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+
+// ═══════════════════════════════════════════════════════════════
+// 📋 ESTILOS BASE DE FORMULARIOS
+// ═══════════════════════════════════════════════════════════════
+
+input,
+textarea,
+select {
+  /**
+   * Heredar fuente del body
+   */
+  font-family: inherit;
+  font-size: inherit;
+}
+
+
+// ═══════════════════════════════════════════════════════════════
+// 🌙 MODO OSCURO (Opcional - Comentado por ahora)
+// ═══════════════════════════════════════════════════════════════
+
+/**
+ * Si quieres implementar modo oscuro, descomenta esto:
+ */
+
+/*
+@media (prefers-color-scheme: dark) {
+  body {
+    background: #0f172a;
+    color: #f8fafc;
+  }
+}
+*/
+
+
+// ═══════════════════════════════════════════════════════════════
+// 📱 RESPONSIVE UTILITIES
+// ═══════════════════════════════════════════════════════════════
+
+/**
+ * Ocultar en móviles
+ */
+@media (max-width: 768px) {
+  .hide-mobile {
+    display: none !important;
+  }
+}
+
+/**
+ * Ocultar en escritorio
+ */
+@media (min-width: 769px) {
+  .hide-desktop {
+    display: none !important;
+  }
+}
+/* You can add global styles to this file, and also import other style files */

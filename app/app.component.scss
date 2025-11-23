@@ -1,0 +1,31 @@
+// Variables
+$text-muted: #94a3b8;
+$spacing-lg: 2rem;
+
+// ═══════════════════════════════════════════════════════════════
+// 📱 CONTENEDOR PRINCIPAL
+// ═══════════════════════════════════════════════════════════════
+
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+
+// ═══════════════════════════════════════════════════════════════
+// 👣 FOOTER
+// ═══════════════════════════════════════════════════════════════
+
+.app-footer {
+  margin-top: auto;  // Empuja el footer al fondo
+  padding: $spacing-lg;
+  text-align: center;
+
+  .footer-text {
+    color: white;
+    font-size: 0.875rem;
+    margin: 0;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+}
